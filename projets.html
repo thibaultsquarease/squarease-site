@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projets — SQUARease</title>
+<meta name="description" content="Les réalisations de SQUARease : sites vivants, expériences immersives. Survolez pour parcourir, cliquez pour ouvrir." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="projets.html">
+<main>
+
+  <section class="phero">
+    <div class="phero__media"><img src="assets/bn-05.jpg" alt="" /></div>
+    <p class="phero__eyebrow" data-hero-fade>Réalisations</p>
+    <h1 class="phero__title"><span class="line"><span class="word">Projets</span></span></h1>
+    <p class="phero__sub" data-hero-fade>Une sélection de sites réels, en direct. Survolez une carte pour la parcourir, cliquez pour ouvrir le site.</p>
+  </section>
+
+  <section class="section">
+    <div class="container projgrid">
+
+      <article class="card card--big card--live" data-cursor="view" data-deskh="6450" data-href="https://chateau-de-montcornet.squarease.eu">
+        <div class="card__frame"><iframe src="https://chateau-de-montcornet.squarease.eu" title="Château de Montcornet" scrolling="no" loading="lazy" tabindex="-1"></iframe><span class="card__live"><i></i>Live</span></div>
+        <div class="card__meta"><span class="card__idx">01</span><h3>Château de Montcornet</h3><span class="card__tag">Monument · Tourisme · WordPress</span></div>
+      </article>
+
+      <article class="card card--live" data-cursor="view" data-deskh="3193" data-href="https://simmoginer.squarease.eu">
+        <div class="card__frame"><iframe src="https://simmoginer.squarease.eu" title="S'IMMOGINER" scrolling="no" loading="lazy" tabindex="-1"></iframe><span class="card__live"><i></i>Live</span></div>
+        <div class="card__meta"><span class="card__idx">02</span><h3>S'IMMOGINER</h3><span class="card__tag">Hébergement · Réservation</span></div>
+      </article>
+
+      <a class="card" data-cursor="view" href="projet-montcornet.html">
+        <div class="card__media"><img src="assets/ls-08.jpg" alt="" /></div>
+        <div class="card__meta"><span class="card__idx">▲</span><h3>Étude de cas</h3><span class="card__tag">Château de Montcornet →</span></div>
+      </a>
+
+      <article class="card" data-cursor="view">
+        <div class="card__media"><img src="assets/pt-05.jpg" alt="" /></div>
+        <div class="card__meta"><span class="card__idx">03</span><h3>Votre projet</h3><span class="card__tag">Prochainement</span></div>
+      </article>
+
+      <article class="card" data-cursor="view">
+        <div class="card__media"><img src="assets/sq-06.jpg" alt="" /></div>
+        <div class="card__meta"><span class="card__idx">04</span><h3>En création</h3><span class="card__tag">Prochainement</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section cut-black">
+    <div class="container row-between">
+      <h2 class="h2" style="max-width:16ch" data-splitlines>Votre site pourrait être le prochain.</h2>
+      <a href="contact.html" class="btn" data-cursor="wave">Démarrer un projet →</a>
+    </div>
+  </section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

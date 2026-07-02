@@ -1,0 +1,10 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Archives / exports (inutiles dans le dépôt)
+*.zip
+
+# Fichiers temporaires parasites
+zikIMlNi
+assets/hero_tmp.mp4
