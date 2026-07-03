@@ -500,3 +500,21 @@ body:not([data-page="home"]) main .section:nth-of-type(odd){ background:var(--cr
   .gallery--mosaic .fig{ grid-column:auto!important; grid-row:auto!important; aspect-ratio:16/10; }
   .sitefoot__cols{ grid-template-columns:1fr; }
 }
+
+/* ===== Police de marque SQUARease — titres en majuscules ===== */
+@font-face{
+  font-family:'Squarease';
+  src:url('assets/fonts/squarease.ttf') format('truetype');
+  font-weight:400 900; font-style:normal; font-display:swap;
+}
+.h2,.phero__title,.works__title,.contact__title,.hero__title,
+.plan__name,.member h3,.card__meta h3,.post h3,.svc__name{
+  font-family:'Squarease','Montserrat',sans-serif;
+  text-transform:uppercase;
+}
+/* Cas exceptionnel : police de marque en casse normale (1re lettre maj.)
+   -> ajouter la classe "brand-normal" à un kicker précis si besoin (très rare). */
+.brand-normal{
+  font-family:'Squarease','Montserrat',sans-serif !important;
+  text-transform:none !important;
+}
