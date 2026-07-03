@@ -212,6 +212,29 @@ addEventListener('load',()=>{
 
   document.body.classList.remove('lock'); heroIntro(); ScrollTrigger.refresh();
 
+  // HERO video: pinned scroll-scrub — ISOLATED so no other animation error can skip it.
+  try {
+    const hv=document.getElementById('heroVideo');
+    if(hv){
+      hv.pause();
+      const heroContent=[...document.querySelectorAll('.hero__logo,.hero__sub,.hero__scroll,.hero__meta')];
+      const seek=p=>{ const dur=(hv.duration&&isFinite(hv.duration))?hv.duration:5.2; const t=p*(dur-0.05); if(Math.abs(hv.currentTime-t)>0.01){ try{hv.currentTime=t;}catch(e){} } };
+      ScrollTrigger.create({
+        trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*(window.innerWidth<=768?0.7:1.1)),
+        pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
+        onUpdate:self=>{
+          const p=self.progress;
+          if(hv.readyState>=1) seek(p);
+          if(p>0.001){ const o=Math.max(0,1-Math.pow(p,1.5)); for(const el of heroContent){ if(el) el.style.opacity=o; } }
+          else { for(const el of heroContent){ if(el) el.style.opacity=''; } }
+        }
+      });
+      try{ hv.load(); }catch(e){}
+      hv.addEventListener('loadedmetadata', ()=>ScrollTrigger.refresh(), { once:true });
+      if(hv.readyState>=1) ScrollTrigger.refresh();
+    }
+  } catch(e){ console.warn('hero video scrub error', e); }
+
   try {
     gsap.utils.toArray('.reveal-up').forEach(el=>{ if(el.closest('.hero')) return;
       gsap.from(el,{yPercent:110,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%'}}); });
@@ -236,29 +259,7 @@ addEventListener('load',()=>{
     gsap.utils.toArray('[data-parallax-img]').forEach(box=>{ const img=box.querySelector('img'); if(!img)return;
       gsap.fromTo(img,{yPercent:-12},{yPercent:12,ease:'none',scrollTrigger:{trigger:box,start:'top bottom',end:'bottom top',scrub:true}}); });
 
-    // HERO video: pinned scroll-scrub — scrolling ADVANCES the video (no zoom),
-    // and the hero content fades out gently, finishing exactly with the video.
-    const hv=document.getElementById('heroVideo');
-    if(hv){
-      hv.pause();
-      const heroContent=[...document.querySelectorAll('.hero__logo,.hero__sub,.hero__scroll,.hero__meta')];
-      // Create the pin/scrub immediately so scrolling always drives the hero.
-      // The video frame follows once its metadata is available (duration read live).
-      ScrollTrigger.create({
-        trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*(window.innerWidth<=768?0.9:1.7)),
-        pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
-        onUpdate:self=>{
-          const p=self.progress;
-          const dur=(hv.duration && isFinite(hv.duration)) ? hv.duration : 5.2;
-          if(hv.readyState>=1){ const t=p*(dur-0.05); if(Math.abs(hv.currentTime-t)>0.01) hv.currentTime=t; }
-          if(p>0.001){ const o=Math.max(0, 1 - Math.pow(p,1.5)); for(const el of heroContent){ if(el) el.style.opacity=o; } }
-          else { for(const el of heroContent){ if(el) el.style.opacity=''; } }
-        }
-      });
-      // nudge the browser to load/decode the video so seeking works
-      try{ hv.load(); }catch(e){}
-      hv.addEventListener('loadedmetadata', ()=>ScrollTrigger.refresh(), { once:true });
-    }
+    // (HERO video scrub is initialised earlier, in its own try/catch.)
 
     // counters
     gsap.utils.toArray('.stat__num,[data-count]').forEach(el=>{ const end=+el.dataset.count; if(!end)return; const o={v:0};

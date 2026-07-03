@@ -374,7 +374,7 @@ body:not([data-page="home"]) main .section:nth-of-type(odd){ background:var(--cr
 
 /* stats row */
 .section:has(.stats){ padding-top:clamp(2.6rem,6vh,4.5rem); padding-bottom:clamp(2.6rem,6vh,4.5rem); }
-.stats{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(2rem,6vw,6rem); text-align:center; }
+.stats{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(4rem,12vw,12rem); text-align:center; }
 .stat{ display:flex; flex-direction:column; align-items:center; gap:.5rem; }
 .stat__num{ font-family:var(--f-display); font-weight:500; font-size:clamp(3.2rem,6.5vw,5.8rem); line-height:1; color:var(--glow); }
 .stat__lbl{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
@@ -507,7 +507,8 @@ body:not([data-page="home"]) main .section:nth-of-type(odd){ background:var(--cr
   src:url('assets/fonts/squarease.ttf') format('truetype');
   font-weight:400 900; font-style:normal; font-display:swap;
 }
-.h2,.phero__title,.works__title,.contact__title,.hero__title,
+.h2,.phero__title,.works__title,.works__intro h2,.contact__title,.hero__title,
+.works__cta,.feature__title,.article__body h2,
 .plan__name,.member h3,.card__meta h3,.post h3,.svc__name{
   font-family:'Squarease','Montserrat',sans-serif;
   text-transform:uppercase;
