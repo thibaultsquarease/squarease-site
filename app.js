@@ -57,7 +57,7 @@ function inject(){
     </nav>
     <div class="menu__aside">
       <p class="menu__k">Contact</p>
-      <a href="mailto:hello@squarease.studio" data-cursor="wave">hello@squarease.studio</a>
+      <a href="mailto:info@squarease.com" data-cursor="wave">info@squarease.com</a>
       <p class="menu__k">Réseaux</p>
       <div class="menu__soc"><a href="#" data-cursor="link">Instagram</a><a href="#" data-cursor="link">Behance</a><a href="#" data-cursor="link">LinkedIn</a></div>
     </div></div>`;
@@ -67,7 +67,7 @@ function inject(){
   const foot = document.createElement('footer'); foot.className = 'sitefoot';
   foot.innerHTML = `
     <div class="sitefoot__top">
-      <a href="index.html" class="sitefoot__brand" data-cursor="wave"><img class="foot-logo" src="assets/logos/logo-squarease-blanc.svg" alt="SQUARease" /></a>
+      <a href="index.html" class="sitefoot__brand" data-cursor="wave"><img class="foot-logo" src="assets/logos/wordmark-blanc.svg" alt="SQUARease" /></a>
       <p class="sitefoot__tag">Studio de création digitale — expériences web à couper le souffle.</p>
     </div>
     <div class="sitefoot__cols">
@@ -242,24 +242,22 @@ addEventListener('load',()=>{
     if(hv){
       hv.pause();
       const heroContent=[...document.querySelectorAll('.hero__logo,.hero__sub,.hero__scroll,.hero__meta')];
-      const buildScrub=()=>{
-        const dur=hv.duration||5.2;
-        ScrollTrigger.create({
-          trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*1.7),
-          pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
-          onUpdate:self=>{
-            const p=self.progress;
-            // scrub the footage with the scroll
-            if(hv.readyState>=1){ const t=p*(dur-0.05); if(Math.abs(hv.currentTime-t)>0.01) hv.currentTime=t; }
-            // gentle fade of hero content, reaching 0 exactly at the end of the video
-            // (leave opacity to the intro animation while at the very top)
-            if(p>0.001){ const o=Math.max(0, 1 - Math.pow(p,1.5)); for(const el of heroContent){ if(el) el.style.opacity=o; } }
-            else { for(const el of heroContent){ if(el) el.style.opacity=''; } }
-          }
-        });
-      };
-      if(hv.readyState>=1) buildScrub();
-      else hv.addEventListener('loadedmetadata', buildScrub, { once:true });
+      // Create the pin/scrub immediately so scrolling always drives the hero.
+      // The video frame follows once its metadata is available (duration read live).
+      ScrollTrigger.create({
+        trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*1.7),
+        pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
+        onUpdate:self=>{
+          const p=self.progress;
+          const dur=(hv.duration && isFinite(hv.duration)) ? hv.duration : 5.2;
+          if(hv.readyState>=1){ const t=p*(dur-0.05); if(Math.abs(hv.currentTime-t)>0.01) hv.currentTime=t; }
+          if(p>0.001){ const o=Math.max(0, 1 - Math.pow(p,1.5)); for(const el of heroContent){ if(el) el.style.opacity=o; } }
+          else { for(const el of heroContent){ if(el) el.style.opacity=''; } }
+        }
+      });
+      // nudge the browser to load/decode the video so seeking works
+      try{ hv.load(); }catch(e){}
+      hv.addEventListener('loadedmetadata', ()=>ScrollTrigger.refresh(), { once:true });
     }
 
     // counters

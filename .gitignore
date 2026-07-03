@@ -8,3 +8,6 @@ Thumbs.db
 # Fichiers temporaires parasites
 zikIMlNi
 assets/hero_tmp.mp4
+
+# Photos sources (versions optimisées dans assets/photos/)
+_raw/
