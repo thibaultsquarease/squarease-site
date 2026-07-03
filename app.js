@@ -245,7 +245,7 @@ addEventListener('load',()=>{
       // Create the pin/scrub immediately so scrolling always drives the hero.
       // The video frame follows once its metadata is available (duration read live).
       ScrollTrigger.create({
-        trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*1.7),
+        trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*(window.innerWidth<=768?0.9:1.7)),
         pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
         onUpdate:self=>{
           const p=self.progress;
