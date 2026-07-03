@@ -42,7 +42,7 @@ function inject(){
   // nav
   const nav = document.createElement('header'); nav.className = 'nav'; nav.id = 'nav';
   nav.innerHTML = `
-    <a href="index.html" class="nav__logo" data-cursor="wave"><img class="nav__logo-img" src="assets/logos/brandmark-blanc.svg" alt="SQUARease" /></a>
+    <a href="index.html" class="nav__logo" data-cursor="wave"><img class="nav__logo-img" src="assets/logos/brandmark-blanc.svg" alt="" /><img class="nav__logo-word" src="assets/logos/wordmark-1l-blanc.svg" alt="SQUARease" /></a>
     <nav class="nav__links">
       ${NAV.map(([h,l])=>`<a href="${h}" class="${h===here?'is-active':''}" data-cursor="link">${l}</a>`).join('')}
     </nav>
@@ -67,7 +67,7 @@ function inject(){
   const foot = document.createElement('footer'); foot.className = 'sitefoot';
   foot.innerHTML = `
     <div class="sitefoot__top">
-      <a href="index.html" class="sitefoot__brand" data-cursor="wave"><img class="foot-logo" src="assets/logos/wordmark-blanc.svg" alt="SQUARease" /></a>
+      <a href="index.html" class="sitefoot__brand" data-cursor="wave"><img class="foot-mark" src="assets/logos/brandmark-blanc.svg" alt="" /><img class="foot-word" src="assets/logos/wordmark-1l-blanc.svg" alt="SQUARease" /></a>
       <p class="sitefoot__tag">Studio de création digitale — expériences web à couper le souffle.</p>
     </div>
     <div class="sitefoot__cols">
