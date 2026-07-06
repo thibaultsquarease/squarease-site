@@ -212,28 +212,23 @@ addEventListener('load',()=>{
 
   document.body.classList.remove('lock'); heroIntro(); ScrollTrigger.refresh();
 
-  // HERO video: pinned scroll-scrub — ISOLATED so no other animation error can skip it.
+  // HERO image: pinned scroll-zoom — the image scales up while the hero content (logo…) fades out.
   try {
-    const hv=document.getElementById('heroVideo');
-    if(hv){
-      hv.pause();
+    const himg=document.getElementById('heroImg');
+    if(himg){
       const heroContent=[...document.querySelectorAll('.hero__logo,.hero__sub,.hero__scroll,.hero__meta')];
-      const seek=p=>{ const dur=(hv.duration&&isFinite(hv.duration))?hv.duration:5.2; const t=p*(dur-0.05); if(Math.abs(hv.currentTime-t)>0.01){ try{hv.currentTime=t;}catch(e){} } };
       ScrollTrigger.create({
         trigger:'.hero', start:'top top', end:()=>'+='+Math.round(window.innerHeight*(window.innerWidth<=768?0.7:1.1)),
         pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
         onUpdate:self=>{
           const p=self.progress;
-          if(hv.readyState>=1) seek(p);
+          himg.style.transform='scale('+(1+p*0.6).toFixed(4)+')';
           if(p>0.001){ const o=Math.max(0,1-Math.pow(p,1.5)); for(const el of heroContent){ if(el) el.style.opacity=o; } }
           else { for(const el of heroContent){ if(el) el.style.opacity=''; } }
         }
       });
-      try{ hv.load(); }catch(e){}
-      hv.addEventListener('loadedmetadata', ()=>ScrollTrigger.refresh(), { once:true });
-      if(hv.readyState>=1) ScrollTrigger.refresh();
     }
-  } catch(e){ console.warn('hero video scrub error', e); }
+  } catch(e){ console.warn('hero image scrub error', e); }
 
   try {
     gsap.utils.toArray('.reveal-up').forEach(el=>{ if(el.closest('.hero')) return;
