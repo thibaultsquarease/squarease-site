@@ -8,14 +8,14 @@
 
 /* -------------------------------------------------- SITE MAP */
 const NAV = [
-  ['studio.html', 'Agence'],
+  ['studio.html', 'À propos'],
   ['services.html', 'Services'],
   ['projets.html', 'Projets'],
   ['journal.html', 'Journal'],
   ['contact.html', 'Contact'],
 ];
 const FOOTER = {
-  "L'agence": [['studio.html',"L'agence"],['approche.html','Notre approche'],['equipe.html','Équipe'],['journal.html','Journal']],
+  "À propos": [['studio.html','À propos'],['approche.html','Notre approche'],['equipe.html','Équipe'],['journal.html','Journal']],
   Expertise: [['services.html','Services'],['projets.html','Projets'],['tarifs.html','Tarifs & offres'],['faq.html','FAQ']],
   Projets: [['projet-montcornet.html','Château de Montcornet'],['projet-simmoginer.html','S’IMMOGINER'],['projets.html','Tous les projets']],
   Contact: [['contact.html','Nous écrire'],['mentions-legales.html','Mentions légales']],
@@ -68,7 +68,7 @@ function inject(){
   foot.innerHTML = `
     <div class="sitefoot__top">
       <a href="index.html" class="sitefoot__brand" data-cursor="wave"><img class="foot-mark" src="assets/logos/brandmark-blanc.svg" alt="" /><img class="foot-word" src="assets/logos/wordmark-1l-blanc.svg" alt="SQUARease" /></a>
-      <p class="sitefoot__tag">Studio de création digitale — expériences web à couper le souffle.</p>
+      <p class="sitefoot__tag">Entreprise familiale de création digitale, des expériences web à couper le souffle.</p>
     </div>
     <div class="sitefoot__cols">
       ${Object.entries(FOOTER).map(([title,links])=>`
@@ -76,7 +76,7 @@ function inject(){
         ${links.map(([h,l])=>`<a href="${h}" data-cursor="link">${l}</a>`).join('')}</div>`).join('')}
     </div>
     <div class="sitefoot__bottom">
-      <span>© 2026 SQUARease Studio</span>
+      <span>© 2026 SQUARease</span>
       <span>Conçu avec ◆ à Lille</span>
       <a href="contact.html" data-cursor="link">Démarrer un projet →</a>
     </div>`;
